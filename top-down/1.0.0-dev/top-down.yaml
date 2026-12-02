@@ -19,9 +19,10 @@ documentation: |
   - `comment[ms1 resolution]` / `comment[ms2 resolution]`: Resolving power of the MS1 and MS2
     scans (e.g. `120000 at 200m/z`). Top-down data sets are often split into high/high and
     medium/high (isotopically unresolved MS1) data, which change how they must be searched.
-  - `comment[modification parameters]`: List the modifications known or expected to be present
-    in the sample, at least the common ones (for example N-terminal acetylation, lysine
-    acetylation, methylation, phosphorylation), one column per modification, as in bottom-up.
+  - `comment[modification parameters]`: Unlike in ms-proteomics, where it lists the modifications
+    set in the search, list the modifications known or expected to be present in the sample, at
+    least the common ones (for example N-terminal acetylation, lysine acetylation, methylation,
+    phosphorylation), one column per modification, as in bottom-up.
     Intact proteins carry their modifications, so do not use `not applicable` just because no
     fixed search modification was set. Do not list processing steps such as carbamidomethylation
     unless the sample was actually alkylated.
@@ -39,22 +40,30 @@ layer: experiment
 columns:
   - name: comment[top-down approach]
     ontology_accession: MS:1003350
-    description: Top-down family of the experiment (top-down, native or non-native top-down, middle-down, targeted top-down)
+    description: "Top-down family of the experiment: top-down (MS:1003351), native top-down (MS:1003352), non-native top-down (MS:1003353), middle-down (MS:1003354) or targeted top-down. PSI-MS has no term for targeted top-down yet, so it is accepted as free text."
     requirement: required
     allow_not_applicable: false
     allow_not_available: false
     validators:
-      - validator_name: ontology
+      # A list rather than a parent term: bottom-up proteomics (MS:1003355) shares the
+      # parent MS:1003350 with top-down and middle-down proteomics.
+      - validator_name: values
         params:
-          ontologies:
-            - ms
-          error_level: warning
-          description: Approach should be a PSI-MS term for top-down or middle-down proteomics (children of MS:1003350). Targeted top-down has no PSI-MS term yet and is accepted as free text.
-          examples:
+          values:
             - top-down proteomics
             - native top-down proteomics
             - non-native top-down proteomics
             - middle-down proteomics
+            - targeted top-down proteomics
+            - NT=top-down proteomics;AC=MS:1003351
+            - NT=native top-down proteomics;AC=MS:1003352
+            - NT=non-native top-down proteomics;AC=MS:1003353
+            - NT=middle-down proteomics;AC=MS:1003354
+          error_level: warning
+          description: Approach must be top-down, native or non-native top-down, middle-down or targeted top-down proteomics, by name or as NT= and AC= of its PSI-MS term
+          examples:
+            - NT=top-down proteomics;AC=MS:1003351
+            - NT=middle-down proteomics;AC=MS:1003354
             - targeted top-down proteomics
 
   - name: comment[cleavage agent details]
@@ -116,8 +125,8 @@ columns:
             - GELFrEE
 
   - name: comment[ms1 resolution]
-    ontology_accession: MS:1000011
-    description: Mass resolving power of the MS1 scans, optionally with the m/z it is specified at
+    ontology_accession: MS:1000800
+    description: Mass resolving power of the MS1 scans, optionally with the m/z it is specified at. Isotopically unresolved MS1 ("medium/high" data) changes how the data must be searched.
     requirement: recommended
     allow_not_applicable: false
     allow_not_available: true
@@ -133,7 +142,7 @@ columns:
             - 60000 at 400m/z
 
   - name: comment[ms2 resolution]
-    ontology_accession: MS:1000011
+    ontology_accession: MS:1000800
     description: Mass resolving power of the MS2 (fragment) scans, optionally with the m/z it is specified at
     requirement: recommended
     allow_not_applicable: false
@@ -150,7 +159,7 @@ columns:
             - 30000 at 400m/z
 
   - name: comment[modification parameters]
-    description: Modifications known or expected to be present in the sample (at least the common ones), one column per modification. Intact proteins carry their modifications, so this is not limited to search settings.
+    description: Modifications known or expected to be present in the sample, at least the common ones (N-terminal and lysine acetylation, methylation, phosphorylation), one column per modification, for example `NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable`. Unlike in ms-proteomics, where the column lists the modifications set in the search, here it describes the sample, because intact proteins carry their modifications.
     requirement: recommended
     cardinality: multiple
     allow_not_applicable: true
