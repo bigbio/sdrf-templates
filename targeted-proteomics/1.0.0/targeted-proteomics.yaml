@@ -15,6 +15,10 @@ documentation: |
     and therefore which part of the protein they cover.
   - `comment[panel name]`: Required. Name of the spiked-in panel, as for affinity-proteomics.
   - `comment[lot number]`: Recommended. Lot of the panel used, for traceability.
+  - `characteristics[spiked compound]`: Recommended here (optional in sample-metadata). Describe
+    the spiked-in panel with the existing key-value format, for example
+    `CT=mixture;CN=ApoEdge;CV=ProteomEdge;QY=1 pmol`. Single standards can be listed one column
+    per compound, for example `CT=protein;AC=P02647;QY=20 fmol`.
   - `characteristics[sample matrix]` and `comment[plate]`: Same definitions as in
     affinity-proteomics.
   - The heavy label of the standards (for example `NT=Label:13C(6)15N(2);AC=UNIMOD:259;TA=K;MT=Variable`)
@@ -27,6 +31,10 @@ extends: ms-proteomics@>=1.1.0
 usable_alone: false
 layer: experiment
 columns:
+
+  - name: characteristics[spiked compound]
+    description: Spiked-in standards, in the key-value format of sample-metadata (CT=compound type, CN=compound name, CV=vendor, QY=quantity, AC=UniProt accession, PS=peptide sequence). Describe the panel as a mixture, for example CT=mixture;CN=ApoEdge;CV=ProteomEdge;QY=1 pmol.
+    requirement: recommended
 
   - name: comment[targeted technique]
     description: Technique used to produce the labelled recombinant proteins or peptides of the spiked-in panel. It defines the structure of the standards and which part of each target they cover.

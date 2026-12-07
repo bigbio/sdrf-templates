@@ -3,7 +3,7 @@
 # To update: merge PR to master branch
 
 schema_version: '1.0'
-generated_at: '2026-12-07T17:48:17.499817+00:00'
+generated_at: '2026-12-07T18:05:22.752315+00:00'
 templates:
   affinity-proteomics:
     latest: 1.0.0
