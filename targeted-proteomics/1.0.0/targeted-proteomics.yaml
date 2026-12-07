@@ -1,0 +1,115 @@
+name: targeted-proteomics
+description: SDRF template for targeted proteomics experiments that spike in labelled standards (recombinant proteins or peptides) for absolute quantification. Extends ms-proteomics with the spiked-in panel, its production technique and lot.
+documentation: |
+  The targeted-proteomics template is an experiment layer on top of ms-proteomics. Combine it
+  with ms-proteomics (technology layer) and an organism template. It records the spiked-in
+  standard panel that targeted experiments use for absolute quantification, for example the
+  ProteomEdge SIS-PrEST panels (https://www.proteomedge.com/).
+
+  The SDRF does not hold the target list or the spiked-in amounts. The panel name and lot
+  identify them; keep the list of target proteins and their spiked-in levels with the data.
+
+  Key additions to ms-proteomics:
+  - `comment[targeted technique]`: Required. Technique used to produce the labelled standards
+    of the panel (SIS-PrEST, AQUA, FLEXIQuant, PSAQ, ...). It tells how the standards are built
+    and therefore which part of the protein they cover.
+  - `comment[panel name]`: Required. Name of the spiked-in panel, as for affinity-proteomics.
+  - `comment[lot number]`: Recommended. Lot of the panel used, for traceability.
+  - `characteristics[spiked compound]`: Recommended here (optional in sample-metadata). Describe
+    the spiked-in panel with the existing key-value format, for example
+    `CT=mixture;CN=ApoEdge;CV=ProteomEdge;QY=1 pmol`. Single standards can be listed one column
+    per compound, for example `CT=protein;AC=P02647;QY=20 fmol`.
+  - `characteristics[sample matrix]` and `comment[plate]`: Same definitions as in
+    affinity-proteomics.
+  - The heavy label of the standards (for example `NT=Label:13C(6)15N(2);AC=UNIMOD:259;TA=K;MT=Variable`)
+    goes in the inherited `comment[modification parameters]`, as in ms-proteomics.
+contributors:
+  - Thanadol Sutantiwanichkul (thanadol@kth.se) - KTH Royal Institute of Technology/SciLifeLab
+  - Yasset Perez-Riverol (yperez@ebi.ac.uk) - EMBL-EBI
+version: 1.0.0
+extends: ms-proteomics@>=1.1.0
+usable_alone: false
+layer: experiment
+columns:
+
+  - name: characteristics[spiked compound]
+    description: Spiked-in standards, in the key-value format of sample-metadata (CT=compound type, CN=compound name, CV=vendor, QY=quantity, AC=UniProt accession, PS=peptide sequence). Describe the panel as a mixture, for example CT=mixture;CN=ApoEdge;CV=ProteomEdge;QY=1 pmol.
+    requirement: recommended
+
+  - name: comment[targeted technique]
+    description: Technique used to produce the labelled recombinant proteins or peptides of the spiked-in panel. It defines the structure of the standards and which part of each target they cover.
+    requirement: required
+    allow_not_applicable: false
+    allow_not_available: true
+    validators:
+      - validator_name: pattern
+        params:
+          pattern: ^.+$
+          description: Technique used to produce the spiked-in standards
+          examples:
+            - SIS-PrEST
+            - AQUA
+            - FLEXIQuant
+            - PSAQ
+
+  - name: comment[panel name]
+    description: Name of the spiked-in panel, which identifies its list of target proteins or peptides
+    requirement: required
+    allow_not_applicable: false
+    allow_not_available: true
+    validators:
+      - validator_name: pattern
+        params:
+          pattern: ^.+$
+          description: Panel name
+          examples:
+            - ApoEdge
+            - ComplemEdge
+            - LiverEdge
+
+  - name: comment[lot number]
+    description: Lot number of the spiked-in panel used in the experiment, for traceability
+    requirement: recommended
+    allow_not_applicable: true
+    allow_not_available: true
+    validators:
+      - validator_name: pattern
+        params:
+          pattern: ^.+$
+          description: Lot number
+          examples:
+            - "24001"
+            - lot_12345
+
+  - name: characteristics[sample matrix]
+    description: Type of biological matrix used as input (e.g. serum, plasma, CSF, urine)
+    requirement: recommended
+    allow_not_applicable: true
+    allow_not_available: true
+    validators:
+      - validator_name: ontology
+        params:
+          ontologies:
+            - uberon
+            - bto
+          error_level: warning
+          description: Sample matrix should be a valid UBERON or BTO term
+          examples:
+            - blood serum
+            - blood plasma
+            - cerebrospinal fluid
+            - urine
+
+  - name: comment[plate]
+    description: Plate identifier for batch effect analysis
+    requirement: optional
+    allow_not_applicable: true
+    allow_not_available: true
+    validators:
+      - validator_name: pattern
+        params:
+          pattern: ^.+$
+          description: Plate identifier
+          examples:
+            - 1
+            - 2
