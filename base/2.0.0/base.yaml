@@ -25,7 +25,7 @@ contributors:
   - Asier Larrea (alarre@ebi.ac.uk) - EMBL-EBI
   - Toan Phung (TPhung001@dundee.ac.uk) - University of Dundee
   - Timo Sachsenberg (timo.sachsenberg@uni-tuebingen.de) - University of Tübingen
-version: 1.1.0
+version: 2.0.0
 usable_alone: false
 validators:
   - validator_name: trailing_whitespace_validator
@@ -104,8 +104,11 @@ columns:
 
   - name: comment[technical replicate]
     ontology_accession: MS:1001808
-    description: Identifier for the technical replicate (integer starting from 1)
-    requirement: required
+    description: >-
+      Identifier for the technical replicate (integer starting from 1). RECOMMENDED: annotate
+      whenever the same sample was acquired more than once. Leave the column out when unknown;
+      do not fill 1 as a placeholder. When absent, tools must not infer technical replicates.
+    requirement: recommended
     type: integer
     allow_not_applicable: false
     allow_not_available: false
@@ -131,8 +134,7 @@ columns:
           error_level: error
           description: SDRF specification version
           examples:
-            - v1.1.0
-            - v2.0.0-dev
+            - v2.0.0
 
   - name: comment[sdrf template]
     ontology_accession: PRIDE:0000832
@@ -149,8 +151,8 @@ columns:
           examples:
             - NT=human;VV=v1.1.0
             - human v1.1.0
-            - NT=ms-proteomics;VV=v1.1.0
-            - ms-proteomics v1.1.0
+            - NT=ms-proteomics;VV=v2.0.0
+            - ms-proteomics v2.0.0
 
   - name: comment[sdrf annotation tool]
     ontology_accession: PRIDE:0000840
