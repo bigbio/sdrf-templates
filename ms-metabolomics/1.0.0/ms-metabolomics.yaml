@@ -35,8 +35,8 @@ contributors:
   - Yasset Perez-Riverol (yperez@ebi.ac.uk) - EMBL-EBI
   - Mathias Mattano (mmattano@bmb.sdu.dk) - University of Southern Denmark
   - Deepti Jaiswal Kundu (jaiswal@ebi.ac.uk) - EMBL-EBI
-version: 1.0.0-dev
-extends: sample-metadata@>=1.0.0
+version: 1.0.0
+extends: sample-metadata@>=2.0.0
 usable_alone: true
 layer: technology
 mutually_exclusive_with:

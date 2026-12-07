@@ -15,8 +15,8 @@ documentation: |
 contributors:
   - Yasset Perez-Riverol (yperez@ebi.ac.uk) - EMBL-EBI
   - Mathias Mattano (mmattano@bmb.sdu.dk) - University of Southern Denmark
-version: 1.0.0-dev
-extends: ms-metabolomics@>=1.0.0-dev
+version: 1.0.0
+extends: ms-metabolomics@>=1.0.0
 usable_alone: false
 layer: experiment
 validators:
