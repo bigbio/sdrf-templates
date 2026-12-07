@@ -12,10 +12,17 @@ documentation: |
   - `comment[cleavage agent details]`: Intact proteins are not digested, so use
     `not applicable`. Middle-down experiments use a restricted enzyme (Glu-C, Asp-N, Lys-C,
     Arg-C) - record it as `NT=Glu-C;AC=MS:1001917` style CV terms.
-  - `comment[dissociation method]`: Required. ETD/ECD, EThcD, HCD, CID and UVPD are all used and
-    one project often mixes them - one value per raw file, `not available` only when it cannot
-    be recovered from the files or the publication.
-  - `comment[label]`: Mostly `label free sample`; SILAC channels are also used.
+  - `comment[dissociation method]`: Required. ETD/ECD, EThcD, HCD, CID and UVPD are all used, and
+    one run often combines several of them (for example ETD and HCD scans in the same raw file).
+    Repeat the column, one column per method, as for modification parameters. Use
+    `not available` only when it cannot be recovered from the files or the publication.
+  - `comment[label]`: Mostly `label free sample`; SILAC channels and chemical labels such as
+    TMT are also used, with the same label terms as in ms-proteomics.
+  - `comment[separation method]`: Online separation before MS, for example reversed-phase
+    liquid chromatography or capillary zone electrophoresis. Offline fractionation of the
+    proteins goes in `comment[fractionation method]`.
+  - `comment[isolation window width]` and `comment[faims compensation voltage]`: Precursor
+    isolation width in m/z and FAIMS compensation voltages, when they were set.
   - `comment[ms1 resolution]` / `comment[ms2 resolution]`: Resolving power of the MS1 and MS2
     scans (e.g. `120000 at 200m/z`). Top-down data sets are often split into high/high and
     medium/high (isotopically unresolved MS1) data, which change how they must be searched.
@@ -33,7 +40,7 @@ documentation: |
     RPLC, SEC, CZE) rather than peptides.
 contributors:
   - Yasset Perez-Riverol (yperez@ebi.ac.uk) - EMBL-EBI
-version: 1.0.0-dev
+version: 1.0.0
 extends: ms-proteomics@>=1.1.0
 usable_alone: false
 layer: experiment
@@ -85,8 +92,9 @@ columns:
 
   - name: comment[dissociation method]
     ontology_accession: MS:1000044
-    description: Fragmentation method used in MS2. Use one value per raw file when a project mixes methods (ETD, EThcD, HCD, CID, UVPD).
+    description: Fragmentation method used in MS2 (ETD, ECD, EThcD, HCD, CID, UVPD). A run that combines several methods repeats the column, one column per method.
     requirement: required
+    cardinality: multiple
     allow_not_applicable: false
     allow_not_available: true
     validators:
@@ -164,3 +172,52 @@ columns:
     cardinality: multiple
     allow_not_applicable: true
     allow_not_available: true
+
+  - name: comment[separation method]
+    ontology_accession: CHMO:0000999
+    description: Online separation of the proteins before MS, for example reversed-phase liquid chromatography or capillary zone electrophoresis. Offline fractionation goes in comment[fractionation method].
+    requirement: recommended
+    allow_not_applicable: true
+    allow_not_available: true
+    validators:
+      - validator_name: pattern
+        params:
+          pattern: ^\S.*$
+          error_level: warning
+          description: Separation method name, or the NT= and AC= of its term (for example from CHMO or PSI-MS)
+          examples:
+            - reversed-phase liquid chromatography
+            - capillary zone electrophoresis
+            - NT=reversed phase chromatography;AC=MS:1003582
+
+  - name: comment[isolation window width]
+    ontology_accession: MS:1000792
+    description: Width of the precursor isolation window in m/z units
+    requirement: optional
+    allow_not_applicable: true
+    allow_not_available: true
+    validators:
+      - validator_name: pattern
+        params:
+          pattern: ^\d+(\.\d+)?$
+          description: Width in m/z
+          examples:
+            - 3
+            - 15
+
+  - name: comment[faims compensation voltage]
+    ontology_accession: MS:1001581
+    description: FAIMS compensation voltage(s) in V. Several voltages used in the same run are separated by semicolons.
+    requirement: optional
+    allow_not_applicable: true
+    allow_not_available: true
+    validators:
+      - validator_name: pattern
+        params:
+          pattern: ^-?\d+(\.\d+)?( ?V)?(;-?\d+(\.\d+)?( ?V)?)*$
+          error_level: warning
+          description: Compensation voltage in V, several values separated by semicolons
+          examples:
+            - -50
+            - -40;-60;-80
+            - -45 V
