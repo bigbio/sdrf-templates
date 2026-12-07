@@ -180,15 +180,17 @@ columns:
     allow_not_applicable: true
     allow_not_available: true
     validators:
+      # Same style as comment[chromatography type] in lc-ms-metabolomics: a CHMO term or a
+      # common name. Strict CHMO validation is a follow-up (CHMO is not loaded by the validator).
       - validator_name: pattern
         params:
-          pattern: ^\S.*$
+          pattern: ^(NT=.+;AC=(CHMO|MS):\d{7}|reversed-phase chromatography|capillary electrophoresis|capillary zone electrophoresis|hydrophilic interaction chromatography|hydrophobic interaction chromatography|ion-exchange chromatography|size-exclusion chromatography)$
           error_level: warning
-          description: Separation method name, or the NT= and AC= of its term (for example from CHMO or PSI-MS)
+          description: Separation method as a CHMO (or PSI-MS) term (NT=...;AC=CHMO:NNNNNNN) or one of the common names
           examples:
-            - reversed-phase liquid chromatography
+            - NT=reversed-phase chromatography;AC=CHMO:0002302
+            - NT=capillary electrophoresis;AC=CHMO:0001024
             - capillary zone electrophoresis
-            - NT=reversed phase chromatography;AC=MS:1003582
 
   - name: comment[isolation window width]
     ontology_accession: MS:1000792
