@@ -3,7 +3,7 @@
 # To update: merge PR to master branch
 
 schema_version: '1.0'
-generated_at: '2026-11-16T11:56:07.045135+00:00'
+generated_at: '2026-12-07T17:48:17.499817+00:00'
 templates:
   affinity-proteomics:
     latest: 1.0.0
@@ -206,6 +206,16 @@ templates:
     layer: sample
     description: |
       SDRF template for soil metaproteomics. Extends metaproteomics with soil-specific columns aligned with the GSC MIxS soil extension (0016012). Combine with ms-proteomics for MS acquisition columns.
+  targeted-proteomics:
+    latest: 1.0.0
+    versions:
+    - 1.0.0
+    extends: ms-proteomics@>=1.1.0
+    usable_alone: false
+    layer: experiment
+    description: SDRF template for targeted proteomics experiments that spike in labelled
+      standards (recombinant proteins or peptides) for absolute quantification. Extends
+      ms-proteomics with the spiked-in panel, its production technique and lot.
   vertebrates:
     latest: 1.1.0
     versions:

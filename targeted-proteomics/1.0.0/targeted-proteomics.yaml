@@ -1,47 +1,77 @@
 name: targeted-proteomics
-description: SDRF template for targeted proteomics experiments. This is the base template for all targeted proteomics experiments which will allow for absolute quantification of proteins.
+description: SDRF template for targeted proteomics experiments that spike in labelled standards (recombinant proteins or peptides) for absolute quantification. Extends ms-proteomics with the spiked-in panel, its production technique and lot.
 documentation: |
-  The targeted-proteomics template is built based on ms-proteomics template. It provides additional information for spiked-in targets in targeted experiments.
-  The currrent version is based on ProtemEdge workflow for absolute quantification of proteins (https://www.protemedge.com/).
+  The targeted-proteomics template is an experiment layer on top of ms-proteomics. Combine it
+  with ms-proteomics (technology layer) and an organism template. It records the spiked-in
+  standard panel that targeted experiments use for absolute quantification, for example the
+  ProteomEdge SIS-PrEST panels (https://www.proteomedge.com/).
 
-  This template is not usable alone, it must be combined with the list of target proteins and their spiked-in levels inorder to calculate absolute quantification.
+  The SDRF does not hold the target list or the spiked-in amounts. The panel name and lot
+  identify them; keep the list of target proteins and their spiked-in levels with the data.
 
-  Key differences from ms-proteomics:
-  - Additional columns for targeted proteomics experiments are added to the template. These columns are relevant for identification of the spiked-in targets.
-  - `comment[targeted vendor]`: Vendor of the spiked-in panel where the panel was provided by.
-  - `comment[targeted technique]`: Technique used to produce recombinant proteins for the spiked-in panel.
-  - `comment[targeted panel]`: Name of the spiked-in panel. Mostly identifiable by the vendor name and the technique used. This will also provide the target protein/peptide list.
-  - `comment[panel lot]`: Lot number of the spiked-in panel that was used for the experiment.
-
-  Mutually exclusive with ms-proteomics and ms-metabolomics.
+  Key additions to ms-proteomics:
+  - `comment[targeted technique]`: Required. Technique used to produce the labelled standards
+    of the panel (SIS-PrEST, AQUA, FLEXIQuant, PSAQ, ...). It tells how the standards are built
+    and therefore which part of the protein they cover.
+  - `comment[panel name]`: Required. Name of the spiked-in panel, as for affinity-proteomics.
+  - `comment[lot number]`: Recommended. Lot of the panel used, for traceability.
+  - `characteristics[sample matrix]` and `comment[plate]`: Same definitions as in
+    affinity-proteomics.
+  - The heavy label of the standards (for example `NT=Label:13C(6)15N(2);AC=UNIMOD:259;TA=K;MT=Variable`)
+    goes in the inherited `comment[modification parameters]`, as in ms-proteomics.
 contributors:
   - Thanadol Sutantiwanichkul (thanadol@kth.se) - KTH Royal Institute of Technology/SciLifeLab
   - Yasset Perez-Riverol (yperez@ebi.ac.uk) - EMBL-EBI
 version: 1.0.0
-extends: sample-metadata@>=1.0.0
-usable_alone: true
-layer: technology
-mutually_exclusive_with:
-  - ms-proteomics
-validators:
-  - validator_name: min_columns
-    params:
-      min_columns: 12
+extends: ms-proteomics@>=1.1.0
+usable_alone: false
+layer: experiment
 columns:
 
-  - name: comment[plate]
-    description: Plate identifier for batch effect analysis
-    requirement: optional
+  - name: comment[targeted technique]
+    description: Technique used to produce the labelled recombinant proteins or peptides of the spiked-in panel. It defines the structure of the standards and which part of each target they cover.
+    requirement: required
+    allow_not_applicable: false
+    allow_not_available: true
+    validators:
+      - validator_name: pattern
+        params:
+          pattern: ^.+$
+          description: Technique used to produce the spiked-in standards
+          examples:
+            - SIS-PrEST
+            - AQUA
+            - FLEXIQuant
+            - PSAQ
+
+  - name: comment[panel name]
+    description: Name of the spiked-in panel, which identifies its list of target proteins or peptides
+    requirement: required
+    allow_not_applicable: false
+    allow_not_available: true
+    validators:
+      - validator_name: pattern
+        params:
+          pattern: ^.+$
+          description: Panel name
+          examples:
+            - ApoEdge
+            - ComplemEdge
+            - LiverEdge
+
+  - name: comment[lot number]
+    description: Lot number of the spiked-in panel used in the experiment, for traceability
+    requirement: recommended
     allow_not_applicable: true
     allow_not_available: true
     validators:
       - validator_name: pattern
         params:
           pattern: ^.+$
-          description: Plate identifier
+          description: Lot number
           examples:
-            - 1
-            - 2
+            - "24001"
+            - lot_12345
 
   - name: characteristics[sample matrix]
     description: Type of biological matrix used as input (e.g. serum, plasma, CSF, urine)
@@ -57,71 +87,21 @@ columns:
           error_level: warning
           description: Sample matrix should be a valid UBERON or BTO term
           examples:
-            - serum
-            - plasma
+            - blood serum
+            - blood plasma
             - cerebrospinal fluid
             - urine
-            - saliva
 
-  - name: comment[targeted vendor]
-    description: Vendor of the spiked-in panel
-    requirement: recommended
+  - name: comment[plate]
+    description: Plate identifier for batch effect analysis
+    requirement: optional
     allow_not_applicable: true
     allow_not_available: true
     validators:
       - validator_name: pattern
         params:
           pattern: ^.+$
-          description: Name of the company providing the spiked-in panel
+          description: Plate identifier
           examples:
-            - ProteomEdge
-            - Polyquant
-            - Absea Biotechnology
-            - CellFree Sciences
-            - MRM Proteomics
-
-  - name: comment[targeted technique]
-    description: Technique used to produce recombinant protein/peptide of the spike-in the panel. Based on the standard design and production process, this will provide the structural integrity of the spiked-in targets.
-    requirement: required
-    allow_not_applicable: true
-    allow_not_available: true
-    validators:
-      - validator_name: pattern
-        params:
-          pattern: ^.+$
-          description: Technique used to spiked-in the panel
-          examples:
-            - SIS-PrEST
-            - AQUA
-            - FLEXIQuant
-            - PSAQ
-            - PeptiQuant
-
-  - name: comment[targeted panel]
-    description: name of the spiked-in panel
-    requirement: required
-    allow_not_applicable: true
-    allow_not_available: true
-    validators:
-      - validator_name: pattern
-        params:
-          pattern: ^.+$
-          description: targeted panel name
-          examples:
-            - ApoEdge
-            - ComplemEdge
-            - LiverEdge
-
-  - name: comment[panel lot]
-    description: Reagent lot number for traceability. Lot number of the spiked-in panel that was used for the experiment for traceability. This could provide the accurate usage of the spiked-in panel.
-    requirement: required 
-    allow_not_applicable: true
-    allow_not_available: true
-    validators:
-      - validator_name: pattern
-        params:
-          pattern: ^.+$
-          description: Lot number
-          examples:
-            - 24001
-            - lot_12345
+            - 1
+            - 2
