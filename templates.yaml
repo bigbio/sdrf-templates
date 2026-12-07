@@ -3,21 +3,21 @@
 # To update: merge PR to master branch
 
 schema_version: '1.0'
-generated_at: '2026-12-07T22:39:01.404960+00:00'
+generated_at: '2026-12-07T22:41:16.815802+00:00'
 templates:
   affinity-proteomics:
     latest: 1.0.0
     versions:
     - 1.0.0
-    extends: sample-metadata@>=1.0.0
+    extends: sample-metadata@>=2.0.0
     usable_alone: true
     layer: technology
     description: SDRF template for affinity-based proteomics experiments (Olink, SomaScan,
       NULISA). This is the base template for all affinity proteomics experiments.
   base:
-    latest: 1.1.0
+    latest: 2.0.0
     versions:
-    - 1.1.0
+    - 2.0.0
     extends: null
     usable_alone: false
     layer: null
@@ -28,7 +28,7 @@ templates:
     latest: 1.1.0
     versions:
     - 1.1.0
-    extends: sample-metadata@>=1.0.0
+    extends: sample-metadata@>=2.0.0
     usable_alone: false
     layer: experiment
     requires:
@@ -41,7 +41,7 @@ templates:
     latest: 1.0.0
     versions:
     - 1.0.0
-    extends: sample-metadata@>=1.0.0
+    extends: sample-metadata@>=2.0.0
     usable_alone: false
     layer: sample
     description: SDRF template for clinical study samples with treatment, demographics,
@@ -52,7 +52,7 @@ templates:
     latest: 1.0.0
     versions:
     - 1.0.0
-    extends: ms-proteomics@>=1.1.0
+    extends: ms-proteomics@>=2.0.0
     usable_alone: false
     layer: experiment
     description: SDRF template for crosslinking mass spectrometry (XL-MS) experiments.
@@ -61,16 +61,16 @@ templates:
     latest: 1.1.0
     versions:
     - 1.1.0
-    extends: ms-proteomics@>=1.1.0
+    extends: ms-proteomics@>=2.0.0
     usable_alone: false
     layer: experiment
     description: SDRF template for Data-independent acquisition (DIA) experiments.
       Extends ms-proteomics with DIA-specific columns.
   gc-ms-metabolomics:
-    latest: 1.0.0-dev
+    latest: 1.0.0
     versions:
-    - 1.0.0-dev
-    extends: ms-metabolomics@>=1.0.0-dev
+    - 1.0.0
+    extends: ms-metabolomics@>=1.0.0
     usable_alone: false
     layer: experiment
     description: SDRF template for GC-MS-based metabolomics experiments. Extends ms-metabolomics
@@ -79,7 +79,7 @@ templates:
     latest: 1.1.0
     versions:
     - 1.1.0
-    extends: sample-metadata@>=1.0.0
+    extends: sample-metadata@>=2.0.0
     usable_alone: false
     layer: sample
     description: Human SDRF template with human-specific sample metadata fields. Must
@@ -98,7 +98,7 @@ templates:
     latest: 1.0.0
     versions:
     - 1.0.0
-    extends: ms-proteomics@>=1.1.0
+    extends: ms-proteomics@>=2.0.0
     usable_alone: false
     layer: experiment
     description: SDRF template for immunopeptidomics experiments (MHC-bound peptide
@@ -108,17 +108,17 @@ templates:
     latest: 1.1.0
     versions:
     - 1.1.0
-    extends: sample-metadata@>=1.0.0
+    extends: sample-metadata@>=2.0.0
     usable_alone: false
     layer: sample
     description: SDRF template for invertebrate samples (Drosophila, C. elegans, insects,
       etc.). Must be combined with a technology template (ms-proteomics, affinity-proteomics,
       or ms-metabolomics).
   lc-ms-metabolomics:
-    latest: 1.0.0-dev
+    latest: 1.0.0
     versions:
-    - 1.0.0-dev
-    extends: ms-metabolomics@>=1.0.0-dev
+    - 1.0.0
+    extends: ms-metabolomics@>=1.0.0
     usable_alone: false
     layer: experiment
     description: SDRF template for LC-MS-based metabolomics experiments. Extends ms-metabolomics
@@ -127,7 +127,7 @@ templates:
     latest: 1.0.0
     versions:
     - 1.0.0
-    extends: base@>=1.1.0
+    extends: base@>=2.0.0
     usable_alone: false
     layer: sample
     requires:
@@ -138,19 +138,19 @@ templates:
     description: |
       Base SDRF template for metaproteomics experiments (microbial community proteomics). Extends base directly and defines MIxS-aligned sample metadata. When combined with ms-proteomics, sample-metadata columns (organism, disease, cell type) are excluded. Use a child template (human-gut, soil, water) for environment-specific fields.
   ms-metabolomics:
-    latest: 1.0.0-dev
+    latest: 1.0.0
     versions:
-    - 1.0.0-dev
-    extends: sample-metadata@>=1.0.0
+    - 1.0.0
+    extends: sample-metadata@>=2.0.0
     usable_alone: true
     layer: technology
     description: Base SDRF template for mass spectrometry-based metabolomics. This
       is the parent template for LC-MS and GC-MS metabolomics experiments.
   ms-proteomics:
-    latest: 1.1.0
+    latest: 2.0.0
     versions:
-    - 1.1.0
-    extends: sample-metadata@>=1.0.0
+    - 2.0.0
+    extends: sample-metadata@>=2.0.0
     usable_alone: true
     layer: technology
     description: Base SDRF template for mass spectrometry-based proteomics. This is
@@ -170,17 +170,17 @@ templates:
     latest: 1.1.0
     versions:
     - 1.1.0
-    extends: sample-metadata@>=1.0.0
+    extends: sample-metadata@>=2.0.0
     usable_alone: false
     layer: sample
     description: SDRF template for plant samples (Arabidopsis, crops, etc.). Must
       be combined with a technology template (ms-proteomics, affinity-proteomics,
       or ms-metabolomics).
   sample-metadata:
-    latest: 1.0.0
+    latest: 2.0.0
     versions:
-    - 1.0.0
-    extends: base@>=1.1.0
+    - 2.0.0
+    extends: base@>=2.0.0
     usable_alone: false
     layer: null
     description: SDRF template with shared sample metadata columns (organism, tissue,
@@ -190,7 +190,7 @@ templates:
     latest: 1.0.0
     versions:
     - 1.0.0
-    extends: ms-proteomics@>=1.1.0
+    extends: ms-proteomics@>=2.0.0
     usable_alone: false
     layer: experiment
     description: SDRF template for single-cell proteomics (SCP) experiments. Works
@@ -232,7 +232,7 @@ templates:
     latest: 1.1.0
     versions:
     - 1.1.0
-    extends: sample-metadata@>=1.0.0
+    extends: sample-metadata@>=2.0.0
     usable_alone: false
     layer: sample
     description: SDRF template for non-human vertebrate samples (mammals, birds, fish,
