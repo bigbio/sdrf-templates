@@ -17,8 +17,10 @@ contributors:
   - Nithu Sara John (nithu@ebi.ac.uk) - EMBL-EBI
   - Nandana Madhusoodanan (nandana@ebi.ac.uk) - EMBL-EBI
   - Asier Larrea (alarre@ebi.ac.uk) - EMBL-EBI
+  - Mak Saito (msaito@whoi.edu) - Woods Hole Oceanographic Institute
   - Toan Phung (TPhung001@dundee.ac.uk) - University of Dundee
   - Timo Sachsenberg (timo.sachsenberg@uni-tuebingen.de) - University of Tübingen
+  - Tim Van Den Bossche (Tim.VanDenBossche@ugent.be) - Ghent University
 version: 1.0.0
 extends: metaproteomics@>=1.0.0
 usable_alone: false
@@ -1208,11 +1210,11 @@ columns:
     ontology_accession: PRIDE:0000705
     description: Temperature at which sample was stored (MIXS:0000110).
     requirement: optional
-    allow_negative: true
     validators:
       - validator_name: number_with_unit
         params:
           units: ["°C"]
+          allow_negative: true
           error_level: warning
           description: temperature in Celsius
           examples:
@@ -1324,5 +1326,5 @@ columns:
           pattern: ^.+:.+$
           description: Parameter name and value in key:value format
           examples:
-            - enzyme_activity: high
-            - soil_color: dark brown
+            - "enzyme_activity: high"
+            - "soil_color: dark brown"

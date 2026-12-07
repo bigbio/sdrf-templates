@@ -25,6 +25,8 @@ documentation: |
     `comment[facs sorting mode]`, `comment[microfluidics chip type]`,
     `comment[lcm microscope model]`, `comment[nanopots chip version]`.
 contributors:
+  - Justin Sing - EMBL-EBI (template lead)
+  - Nikolai Slavov - Slavov Lab, Northeastern University (template lead)
   - Yasset Perez-Riverol (yperez@ebi.ac.uk) - EMBL-EBI
   - Deepti Jaiswal Kundu (jaiswal@ebi.ac.uk) - EMBL-EBI
   - Nithu Sara John (nithu@ebi.ac.uk) - EMBL-EBI
@@ -117,7 +119,7 @@ columns:
             - 100
 
   - name: comment[carrier channel]
-    ontology_accession: PRIDE:0000941
+    ontology_accession: PRIDE:0000901
     description: TMT/TMTpro channel used for the carrier proteome
     requirement: recommended
     allow_not_applicable: true
@@ -133,7 +135,7 @@ columns:
             - TMT126
 
   - name: comment[reference channel]
-    ontology_accession: PRIDE:0000942
+    ontology_accession: PRIDE:0000899
     description: TMT/TMTpro channel used for the reference sample (for normalization across sets)
     requirement: recommended
     allow_not_applicable: true

@@ -3,7 +3,7 @@
 # To update: merge PR to master branch
 
 schema_version: '1.0'
-generated_at: '2026-08-10T13:43:47.183520+00:00'
+generated_at: '2026-11-16T11:56:07.045135+00:00'
 templates:
   affinity-proteomics:
     latest: 1.0.0
@@ -12,8 +12,8 @@ templates:
     extends: sample-metadata@>=1.0.0
     usable_alone: true
     layer: technology
-    description: SDRF template for affinity-based proteomics experiments (Olink, SomaScan).
-      This is the base template for all affinity proteomics experiments.
+    description: SDRF template for affinity-based proteomics experiments (Olink, SomaScan,
+      NULISA). This is the base template for all affinity proteomics experiments.
   base:
     latest: 1.1.0
     versions:
