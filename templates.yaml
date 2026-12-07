@@ -3,7 +3,7 @@
 # To update: merge PR to master branch
 
 schema_version: '1.0'
-generated_at: '2026-12-07T22:41:16.815802+00:00'
+generated_at: '2026-12-07T22:41:17.811296+00:00'
 templates:
   affinity-proteomics:
     latest: 1.0.0
@@ -210,7 +210,7 @@ templates:
     latest: 1.0.0
     versions:
     - 1.0.0
-    extends: ms-proteomics@>=1.1.0
+    extends: ms-proteomics@>=2.0.0
     usable_alone: false
     layer: experiment
     description: SDRF template for targeted proteomics experiments that spike in labelled
@@ -220,7 +220,7 @@ templates:
     latest: 1.0.0
     versions:
     - 1.0.0
-    extends: ms-proteomics@>=1.1.0
+    extends: ms-proteomics@>=2.0.0
     usable_alone: false
     layer: experiment
     description: SDRF template for top-down and middle-down proteomics experiments,

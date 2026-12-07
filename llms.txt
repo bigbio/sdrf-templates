@@ -28,6 +28,8 @@ repeating every inherited parent. Downstream validators should resolve inheritan
 
 - [ms-proteomics](https://raw.githubusercontent.com/bigbio/sdrf-templates/main/ms-proteomics/2.0.0/ms-proteomics.yaml): Mass-spectrometry proteomics template.
 - [dia-acquisition](https://raw.githubusercontent.com/bigbio/sdrf-templates/main/dia-acquisition/1.1.0/dia-acquisition.yaml): DIA-specific extension of `ms-proteomics`.
+- [top-down](https://raw.githubusercontent.com/bigbio/sdrf-templates/main/top-down/1.0.0/top-down.yaml): Top-down and middle-down extension of `ms-proteomics`.
+- [targeted-proteomics](https://raw.githubusercontent.com/bigbio/sdrf-templates/main/targeted-proteomics/1.0.0/targeted-proteomics.yaml): Spiked-in standard panels for targeted quantification, extension of `ms-proteomics`.
 - [affinity-proteomics](https://raw.githubusercontent.com/bigbio/sdrf-templates/main/affinity-proteomics/1.0.0/affinity-proteomics.yaml): Affinity assay template family.
 - [ms-metabolomics](https://raw.githubusercontent.com/bigbio/sdrf-templates/main/ms-metabolomics/1.0.0/ms-metabolomics.yaml): Shared mass-spectrometry metabolomics layer.
 - [lc-ms-metabolomics](https://raw.githubusercontent.com/bigbio/sdrf-templates/main/lc-ms-metabolomics/1.0.0/lc-ms-metabolomics.yaml): LC-MS metabolomics specialization.
