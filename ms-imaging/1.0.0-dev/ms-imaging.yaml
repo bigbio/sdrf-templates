@@ -36,7 +36,7 @@ documentation: |
     their modality, mirroring how the MALDI matrix and laser columns behave.
   - Processing-stage columns (`comment[mass calibration]`, `comment[spectral
     alignment]`, `comment[normalization method]`) are optional and describe
-    transformations already applied to the deposited data, which for imzML is
+    transformations already applied to the file in `comment[data file]`, which for imzML is
     often centroided, aligned or normalized. They are not acquisition settings.
   - `comment[matrix]`: MALDI matrix compound (a sample-preparation parameter, hence a
     comment rather than a characteristic). Use 'not applicable' for DESI/SIMS.
@@ -926,12 +926,14 @@ columns:
 
   - name: comment[mass calibration]
     description: >-
-      How the m/z axis of the deposited data was referenced: 'internal
-      calibration' (lock mass or matrix cluster peaks within each spectrum),
-      'external calibration' (calibrant spot or run acquired separately), or
-      'uncalibrated'. Processing-stage column describing the data as
-      deposited. If a calibrant compound was applied to the sample, name it in
-      characteristics[spiked compound]. Use 'not available' if unrecorded.
+      What the m/z axis of this data file was referenced against, whether
+      applied during acquisition or by later recalibration: 'internal
+      calibration' (reference ions in the spectra themselves, e.g. lock mass,
+      matrix cluster ions, endogenous lipids), 'external calibration' (a
+      separately acquired calibrant such as a red phosphorus or peptide spot,
+      with no internal correction), or 'none' (no calibration step beyond the
+      instrument's standing calibration). Report the last calibration the file
+      carries. Processing-stage column. Use 'not available' if unrecorded.
     requirement: optional
     allow_not_applicable: false
     allow_not_available: true
@@ -941,15 +943,15 @@ columns:
           values:
             - internal calibration
             - external calibration
-            - uncalibrated
+            - none
           error_level: warning
-          description: Mass calibration mode of the deposited data
+          description: Mass calibration reference of this data file
 
   - name: comment[spectral alignment]
     description: >-
-      Whether spectra were aligned across pixels before deposition, which
-      changes how m/z precision should be read. Processing-stage column
-      describing the data as deposited. Use 'not available' if unrecorded.
+      Whether spectra in this data file were aligned across pixels, which
+      changes how m/z precision should be read. Processing-stage column.
+      Use 'not available' if unrecorded.
     requirement: optional
     allow_not_applicable: false
     allow_not_available: true
@@ -960,7 +962,7 @@ columns:
             - aligned
             - not aligned
           error_level: warning
-          description: Spectral alignment status of the deposited data
+          description: Spectral alignment status of this data file
 
   - name: comment[normalization method]
     ontology_accession: MS:1001484
