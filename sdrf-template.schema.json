@@ -204,7 +204,34 @@
         "requirement": {
           "type": "string",
           "enum": ["required", "recommended", "optional"],
-          "description": "Whether this column must be present in a valid SDRF file."
+          "description": "Default requirement for this column. When required_when is set, this requirement applies to every row that does not match a condition."
+        },
+        "required_when": {
+          "type": "array",
+          "description": "Per-row requirement overrides. When another column on the same row has one of the listed values, this column is required for that row. Rows that do not match keep the default requirement.",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["column", "values", "requirement"],
+            "additionalProperties": false,
+            "properties": {
+              "column": {
+                "type": "string",
+                "description": "Column whose value selects the requirement."
+              },
+              "values": {
+                "type": "array",
+                "description": "Values of column that activate this requirement.",
+                "minItems": 1,
+                "items": { "type": "string" }
+              },
+              "requirement": {
+                "type": "string",
+                "enum": ["required", "recommended", "optional"],
+                "description": "Requirement used when column matches one of values."
+              }
+            }
+          }
         },
         "type": {
           "type": "string",
