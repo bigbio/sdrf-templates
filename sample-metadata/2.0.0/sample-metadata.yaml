@@ -31,7 +31,7 @@ contributors:
   - Toan Phung (TPhung001@dundee.ac.uk) - University of Dundee
   - Timo Sachsenberg (timo.sachsenberg@uni-tuebingen.de) - University of Tübingen
 version: 2.0.0
-extends: base@>=2.0.0
+extends: base@>=2.0.0,<3.0.0
 usable_alone: false
 layer: null
 

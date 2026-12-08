@@ -41,7 +41,7 @@ documentation: |
 contributors:
   - Yasset Perez-Riverol (yperez@ebi.ac.uk) - EMBL-EBI
 version: 1.0.0
-extends: ms-proteomics@>=2.0.0
+extends: ms-proteomics@>=2.0.0,<3.0.0
 usable_alone: false
 layer: experiment
 columns:

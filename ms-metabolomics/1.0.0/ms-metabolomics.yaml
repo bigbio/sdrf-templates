@@ -36,16 +36,13 @@ contributors:
   - Mathias Mattano (mmattano@bmb.sdu.dk) - University of Southern Denmark
   - Deepti Jaiswal Kundu (jaiswal@ebi.ac.uk) - EMBL-EBI
 version: 1.0.0
-extends: sample-metadata@>=2.0.0
+extends: sample-metadata@>=2.0.0,<3.0.0
 usable_alone: true
 layer: technology
 mutually_exclusive_with:
   - ms-proteomics
   - affinity-proteomics
 validators:
-  - validator_name: min_columns
-    params:
-      min_columns: 12
   - validator_name: combination_of_columns_no_duplicate_validator
     params:
       column_name:
@@ -122,8 +119,6 @@ columns:
     allow_not_applicable: false
     allow_not_available: false
     validators:
-      - validator_name: single_cardinality_validator
-        params: {}
       - validator_name: values
         params:
           values:

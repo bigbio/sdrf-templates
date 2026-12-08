@@ -18,13 +18,9 @@ contributors:
   - Yasset Perez-Riverol (yperez@ebi.ac.uk) - EMBL-EBI
   - Mathias Mattano (mmattano@bmb.sdu.dk) - University of Southern Denmark
 version: 1.0.0
-extends: ms-metabolomics@>=1.0.0
+extends: ms-metabolomics@>=1.0.0,<2.0.0
 usable_alone: false
 layer: experiment
-validators:
-  - validator_name: min_columns
-    params:
-      min_columns: 14
 columns:
   - name: technology type
     requirement: required
