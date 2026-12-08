@@ -557,9 +557,9 @@ columns:
       matrix preparation' (MS:1000838); inkjet and acoustic droplet deposition
       are 'printed MALDI matrix preparation' (MS:1000837); sublimation is
       'sublimation MALDI matrix preparation' (MS:1003827, PSI-MS 4.2.21). Name
-      the device, if relevant, in comment[plate geometry] or a free-text
-      comment. Use 'not applicable' for DESI and SIMS experiments and
-      'not available' if the method was not recorded.
+      the device, if relevant, in a free-text comment. Use 'not applicable' for
+      DESI and SIMS experiments and 'not available' if the method was not
+      recorded.
     requirement: recommended
     allow_not_applicable: true
     allow_not_available: true
@@ -709,12 +709,6 @@ columns:
     description: Growth or treatment conditions for cell cultures or model organisms. Free text. Corresponds to METASPACE Sample_Growth_Conditions field.
     requirement: optional
     allow_not_applicable: true
-    allow_not_available: true
-
-  - name: comment[plate geometry]
-    description: Sample plate or substrate geometry (e.g. 'MTP Slide Adapter II'). Sourced from timsControl base geometry field. Use 'not available' if unrecorded.
-    requirement: optional
-    allow_not_applicable: false
     allow_not_available: true
 
   - name: comment[acquisition date]
