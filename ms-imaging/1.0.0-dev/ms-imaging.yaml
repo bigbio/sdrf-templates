@@ -36,7 +36,8 @@ documentation: |
   - `comment[matrix]`: MALDI matrix compound (a sample-preparation parameter, hence a
     comment rather than a characteristic). Use 'not applicable' for DESI/SIMS.
   - `comment[imaging ion source]`: PSI-MS ionization type term (MS:1000008 hierarchy),
-    validated against OLS. See column description for common terms.
+    validated against OLS. Techniques without a PSI-MS term yet are accepted as free
+    text with a warning. See column description for common terms.
   - `comment[analyzer]`: PSI-MS mass analyzer term (MS:1000443 hierarchy), validated
     against OLS.
 
@@ -162,7 +163,10 @@ columns:
       (MS:1000402), 'atmospheric pressure matrix-assisted laser desorption
       ionization' (MS:1000239), 'laser desorption ionization' (MS:1000393).
       The IMS parent concept is IMS:1000012 (imaging ion source); the ionization
-      type terms themselves are owned by PSI-MS.
+      type terms themselves are owned by PSI-MS. Techniques without a PSI-MS term
+      yet (e.g. MALDI-2 / laser post-ionization, IR-MALDESI, LAESI, nano-DESI)
+      can be written as free text, which raises a warning rather than an error;
+      request a term from HUPO-PSI/psi-ms-CV and switch to it once released.
     requirement: required
     allow_not_applicable: false
     allow_not_available: false
@@ -172,8 +176,8 @@ columns:
           ontologies:
             - ms
           parent_term: MS:1000008
-          error_level: error
-          description: Must be a valid PSI-MS ionization type term (MS:1000008 hierarchy).
+          error_level: warning
+          description: Should be a PSI-MS ionization type term (MS:1000008 hierarchy); techniques without a term pass as free text with a warning.
           examples:
             - matrix-assisted laser desorption ionization
             - desorption electrospray ionization
