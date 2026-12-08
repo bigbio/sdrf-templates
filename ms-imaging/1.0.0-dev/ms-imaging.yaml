@@ -24,7 +24,8 @@ documentation: |
     horizontal line scan, linescan right left). `comment[ibd binary type]` comes from
     the imzML fileContent.
   - Optional acquisition parameters (`comment[ms min im]` / `comment[ms max im]`,
-    `comment[spectrum representation]`, `comment[laser repetition rate]`,
+    `comment[ion mobility separation]`, `comment[spectrum representation]`,
+    `comment[laser repetition rate]`,
     `comment[laser focus diameter]`, `comment[optical image file]`) are meant to be
     filled from the imzML header, the vendor export or the registration file when
     available rather than recalled by the annotator.
@@ -33,6 +34,10 @@ documentation: |
     `comment[primary ion species]`, `comment[beam energy]`, `comment[beam current]` and
     `comment[primary ion dose density]` for SIMS. All optional; 'not applicable' outside
     their modality, mirroring how the MALDI matrix and laser columns behave.
+  - Processing-stage columns (`comment[mass calibration]`, `comment[spectral
+    alignment]`, `comment[normalization method]`) are optional and describe
+    transformations already applied to the deposited data, which for imzML is
+    often centroided, aligned or normalized. They are not acquisition settings.
   - `comment[matrix]`: MALDI matrix compound (a sample-preparation parameter, hence a
     comment rather than a characteristic). Use 'not applicable' for DESI/SIMS.
   - `comment[imaging ion source]`: PSI-MS ionization type term (MS:1000008 hierarchy),
@@ -332,6 +337,28 @@ columns:
           examples:
             - 1.3
             - 1.6
+
+  - name: comment[ion mobility separation]
+    ontology_accession: MS:1003219
+    description: >-
+      Type of ion mobility separation used during acquisition (PSI-MS
+      MS:1003219 ion mobility separation), or 'none'. Complements
+      comment[ms min im] / comment[ms max im], which hold the range.
+      Use 'not available' if unrecorded.
+    requirement: optional
+    allow_not_applicable: false
+    allow_not_available: true
+    validators:
+      - validator_name: values
+        params:
+          values:
+            - none
+            - trapped ion mobility
+            - travelling wave ion mobility
+            - drift tube ion mobility
+            - FAIMS
+          error_level: warning
+          description: Ion mobility separation type
 
   - name: comment[scan pattern]
     ontology_accession: PRIDE:0001055
@@ -896,6 +923,44 @@ columns:
             - 140000 at 200 m/z
             - 50000 at 400 m/z
             - 30000 at 1000 m/z
+
+  - name: comment[mass calibration]
+    description: >-
+      How the m/z axis of the deposited data was referenced: 'internal
+      calibration' (lock mass or matrix cluster peaks within each spectrum),
+      'external calibration' (calibrant spot or run acquired separately), or
+      'uncalibrated'. Processing-stage column describing the data as
+      deposited. If a calibrant compound was applied to the sample, name it in
+      characteristics[spiked compound]. Use 'not available' if unrecorded.
+    requirement: optional
+    allow_not_applicable: false
+    allow_not_available: true
+    validators:
+      - validator_name: values
+        params:
+          values:
+            - internal calibration
+            - external calibration
+            - uncalibrated
+          error_level: warning
+          description: Mass calibration mode of the deposited data
+
+  - name: comment[spectral alignment]
+    description: >-
+      Whether spectra were aligned across pixels before deposition, which
+      changes how m/z precision should be read. Processing-stage column
+      describing the data as deposited. Use 'not available' if unrecorded.
+    requirement: optional
+    allow_not_applicable: false
+    allow_not_available: true
+    validators:
+      - validator_name: values
+        params:
+          values:
+            - aligned
+            - not aligned
+          error_level: warning
+          description: Spectral alignment status of the deposited data
 
   - name: comment[normalization method]
     ontology_accession: MS:1001484
