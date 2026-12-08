@@ -169,7 +169,7 @@ columns:
             - ms
           parent_term: MS:1000008
           error_level: error
-          description: Must be a valid PSI-MS ionization type term (MS:1000008 hierarchy). 
+          description: Must be a valid PSI-MS ionization type term (MS:1000008 hierarchy).
           examples:
             - matrix-assisted laser desorption ionization
             - desorption electrospray ionization
@@ -400,7 +400,7 @@ columns:
             - ms
           parent_term: MS:1000443
           error_level: warning
-          description: Must be a valid PSI-MS mass analyzer term (MS:1000443 hierarchy). 
+          description: Must be a valid PSI-MS mass analyzer term (MS:1000443 hierarchy).
           examples:
             - time-of-flight
             - orbitrap
@@ -534,10 +534,10 @@ columns:
       term from the matrix application type hierarchy (MS:1000833). Automated
       and manual sprayers (pneumatic, robotic, airbrush) are 'sprayed MALDI
       matrix preparation' (MS:1000838); inkjet and acoustic droplet deposition
-      are 'printed MALDI matrix preparation' (MS:1000837). Sublimation has no
-      PSI-MS term yet (requested in HUPO-PSI/psi-ms-CV#614); the value passes
-      with a warning meanwhile. Name the device, if relevant, in comment[plate geometry] or a
-      free-text comment. Use 'not applicable' for DESI and SIMS experiments and
+      are 'printed MALDI matrix preparation' (MS:1000837); sublimation is
+      'sublimation MALDI matrix preparation' (MS:1003827, PSI-MS 4.2.21). Name
+      the device, if relevant, in comment[plate geometry] or a free-text
+      comment. Use 'not applicable' for DESI and SIMS experiments and
       'not available' if the method was not recorded.
     requirement: recommended
     allow_not_applicable: true
@@ -554,7 +554,7 @@ columns:
             - sprayed MALDI matrix preparation
             - printed MALDI matrix preparation
             - dried droplet MALDI matrix preparation
-            - sublimation
+            - sublimation MALDI matrix preparation
 
   - name: comment[target material]
     ontology_accession: IMS:1000202
