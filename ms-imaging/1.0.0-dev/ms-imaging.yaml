@@ -579,7 +579,7 @@ columns:
 
   - name: comment[target material]
     ontology_accession: PRIDE:0001079
-    description: Substrate on which the tissue section is mounted for MSI acquisition (PRIDE:0001079 target material, mirroring IMS:1000202, a free-text attribute). Use 'not available' if unrecorded.
+    description: Substrate on which the tissue section is mounted for MSI acquisition (PRIDE:0001079 target material, mirroring IMS:1000202, a free-text attribute). Conductive substrates are typical for vacuum MALDI; standard histology glass (e.g. Superfrost Plus) is routine for DESI and other atmospheric-pressure acquisitions. Use 'not available' if unrecorded.
     requirement: recommended
     allow_not_applicable: false
     allow_not_available: true
@@ -593,6 +593,8 @@ columns:
             - stainless steel
             - gold-coated steel
             - conductive glass slide
+            - Superfrost Plus glass slide
+            - glass slide
           error_level: warning
           description: Target substrate material (PRIDE:0001079)
 
