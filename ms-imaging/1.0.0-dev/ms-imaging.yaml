@@ -7,15 +7,16 @@ documentation: |
 
   Key annotation guidance:
   - `technology type`: use 'Mass spectrometry imaging' (PRIDE:0000631) for generic MSI;
-    use the specific modality value (MALDI/DESI/SIMS) when known. Modality child terms
-    are pending in the PRIDE ontology.
+    use the modality child term when known: 'MALDI mass spectrometry imaging'
+    (PRIDE:0001046), 'DESI mass spectrometry imaging' (PRIDE:0001047) or 'SIMS mass
+    spectrometry imaging' (PRIDE:0001048).
   - `characteristics[analyte class]`: what the imaging targeted, as a ChEBI class label
     (protein, peptide, lipid, metabolite, glycan, drug, xenobiotic) or 'untargeted'.
   - `comment[pixel size x/y]`: raster step size in µm (e.g. '50 µm'). Required.
   - `comment[ms min mz]` / `comment[ms max mz]`: acquired m/z range in the shared
     ms-proteomics format (e.g. '800m/z'). Use 'not available' for continuous imzML
     where the m/z axis is in the binary ibd file.
-  - `comment[scan pattern]`: IMS:1000041 hierarchy (meandering, flyback, random
+  - `comment[scan pattern]`: PRIDE:0001055 hierarchy (meandering, flyback, random
     access). Use 'not applicable' for non-raster instruments (FT-ICR, SIMS).
   - Scan geometry: `comment[scan pattern]`, `comment[linescan sequence]`,
     `comment[line scan orientation]` and `comment[line scan direction]` map one-to-one
@@ -39,12 +40,14 @@ documentation: |
   - `comment[analyzer]`: PSI-MS mass analyzer term (MS:1000443 hierarchy), validated
     against OLS.
 
-  IMS ontology note: the IMS ontology (imagingMS.obo) is not available in OLS.
-  IMS-specific columns use `values` or `pattern` validators with IMS accessions cited
-  in descriptions for reference. PSI-MS terms (ionization, analyzer) use `ontology: ms`.
-  The IMS concepts used here are being mirrored into the PRIDE ontology
-  (PRIDE-Archive/pride-ontology#220); once released, these columns will switch to
-  `ontology: pride` validators.
+  IMS ontology note: the IMS ontology (imagingMS.obo) is not available in OLS. The IMS
+  concepts used here are mirrored in the PRIDE ontology (PRIDE:0001044 to PRIDE:0001093,
+  PRIDE-Archive/pride-ontology#220), each with an xref to its IMS accession. Columns with
+  a controlled vocabulary validate with `ontology: pride` under the matching PRIDE parent
+  term; numeric and free-text columns cite the PRIDE accession and keep their format
+  validators. Values the IMS ontology declares as free text (target material, washing,
+  on-sample chemistry, stabilisation) stay as warning-level `values` lists. PSI-MS terms
+  (ionization, analyzer, matrix application) use `ontology: ms`.
 
   'not applicable' usage:
   - `comment[matrix]` and `comment[matrix application method]`: DESI/SIMS
@@ -78,8 +81,9 @@ columns:
       spectrometry imaging terms. The generic value is the existing PRIDE term
       'Mass spectrometry imaging' (PRIDE:0000631, equivalent to MS:1002521); the
       'mass spectrometry imaging' (MSI) wording avoids the IMS abbreviation,
-      which also denotes ion mobility spectrometry. Modality-specific child
-      terms are pending in the PRIDE ontology (PRIDE-Archive/pride-ontology#220).
+      which also denotes ion mobility spectrometry. Modality-specific children:
+      'MALDI mass spectrometry imaging' (PRIDE:0001046), 'DESI mass spectrometry
+      imaging' (PRIDE:0001047) and 'SIMS mass spectrometry imaging' (PRIDE:0001048).
     requirement: required
     allow_not_applicable: false
     allow_not_available: false
@@ -94,16 +98,16 @@ columns:
             - DESI mass spectrometry imaging
             - SIMS mass spectrometry imaging
           error_level: error
-          description: MSI technology type. Use 'Mass spectrometry imaging' (PRIDE:0000631) when the specific modality is not known or not listed; modality child terms pending in PRIDE.
+          description: MSI technology type (PRIDE:0000631 and its children PRIDE:0001046 to PRIDE:0001048). Use 'Mass spectrometry imaging' when the specific modality is not known or not listed.
 
   - name: characteristics[sample stabilization]
-    ontology_accession: IMS:1002010
+    ontology_accession: PRIDE:0001076
     description: >-
       Method used to stabilize the tissue sample prior to sectioning.
-      IMS:1002010 sample storage condition hierarchy (IMS:1002011 fixed,
-      IMS:1002012 fresh frozen, IMS:1002013 embedded); heat-based methods
-      fall under IMS:1002050 stabilisation. Corresponds to METASPACE
-      Sample_Stabilisation field.
+      PRIDE:0001076 sample storage condition (mirrors IMS:1002010; 'fresh
+      frozen' is PRIDE:0001077). The IMS ontology declares the remaining
+      values as free text, so they are accepted with a warning. Corresponds
+      to METASPACE Sample_Stabilisation field.
     requirement: required
     allow_not_applicable: true
     allow_not_available: false
@@ -149,7 +153,7 @@ columns:
             - 2,5-dihydroxyacetophenone
 
   - name: comment[imaging ion source]
-    ontology_accession: IMS:1000012
+    ontology_accession: MS:1000008
     description: >-
       Ionization method used for MSI acquisition. Use PSI-MS ionization type
       terms (MS:1000008 hierarchy) validated against the ms ontology. Common
@@ -157,8 +161,8 @@ columns:
       'desorption electrospray ionization' (MS:1002011), 'secondary ionization'
       (MS:1000402), 'atmospheric pressure matrix-assisted laser desorption
       ionization' (MS:1000239), 'laser desorption ionization' (MS:1000393).
-      IMS:1000012 (imaging ion source) is the IMS parent concept; the specific
-      ionization type terms are owned by PSI-MS.
+      The IMS parent concept is IMS:1000012 (imaging ion source); the ionization
+      type terms themselves are owned by PSI-MS.
     requirement: required
     allow_not_applicable: false
     allow_not_available: false
@@ -201,7 +205,7 @@ columns:
 
   - name: comment[scan polarity]
     ontology_accession: MS:1000465
-    description: Scan polarity (positive scan MS:1000130, negative scan MS:1000129, or polarity switching). Same column as ms-metabolomics. Polarity switching is reserved for true in-method switching producing a single file; otherwise use two rows per sample (one per polarity).
+    description: Scan polarity (positive scan MS:1000130, negative scan MS:1000129, or polarity switching PRIDE:0001049). Same column as ms-metabolomics. Polarity switching is reserved for true in-method switching producing a single file; otherwise use two rows per sample (one per polarity).
     requirement: required
     allow_not_applicable: false
     allow_not_available: false
@@ -218,8 +222,8 @@ columns:
           description: Scan polarity must be one of positive scan, negative scan, polarity switching
 
   - name: comment[pixel size x]
-    ontology_accession: IMS:1000046
-    description: Spatial resolution (raster step size) in the X direction. IMS:1000046. Format '{integer or decimal} µm'.
+    ontology_accession: PRIDE:0001050
+    description: Spatial resolution (raster step size) in the X direction. PRIDE:0001050 pixel size (x), mirroring IMS:1000046. Format '{integer or decimal} µm'.
     requirement: required
     allow_not_applicable: false
     allow_not_available: false
@@ -237,8 +241,8 @@ columns:
             - 5.0 µm
 
   - name: comment[pixel size y]
-    ontology_accession: IMS:1000047
-    description: Spatial resolution (raster step size) in the Y direction. IMS:1000047. Format '{integer or decimal} µm'.
+    ontology_accession: PRIDE:0001051
+    description: Spatial resolution (raster step size) in the Y direction. PRIDE:0001051 pixel size y, mirroring IMS:1000047. Format '{integer or decimal} µm'.
     requirement: required
     allow_not_applicable: false
     allow_not_available: false
@@ -326,45 +330,51 @@ columns:
             - 1.6
 
   - name: comment[scan pattern]
-    ontology_accession: IMS:1000041
+    ontology_accession: PRIDE:0001055
     description: >-
-      Spatial scan pattern used during MSI acquisition. IMS:1000041 hierarchy
-      (IMS:1000410 meandering, IMS:1000412 random access, IMS:1000413 flyback;
-      'one way' IMS:1000411 is obsolete, use 'flyback'). Use 'not applicable'
-      for instruments that do not use
-      a raster scan pattern (e.g. SIMS point acquisition).
+      Spatial scan pattern used during MSI acquisition. PRIDE:0001055 scan
+      pattern hierarchy (PRIDE:0001056 meandering, PRIDE:0001057 random access,
+      PRIDE:0001058 flyback), mirroring IMS:1000041; 'one way' IMS:1000411 is
+      obsolete, use 'flyback'. Use 'not applicable' for instruments that do not
+      use a raster scan pattern (e.g. SIMS point acquisition).
     requirement: required
     allow_not_applicable: true
     allow_not_available: false
     validators:
-      - validator_name: values
+      - validator_name: ontology
         params:
-          values:
+          ontologies:
+            - pride
+          parent_term: PRIDE:0001055
+          error_level: error
+          description: Must be a PRIDE scan pattern term (PRIDE:0001055 hierarchy)
+          examples:
             - meandering
             - random access
             - flyback
-          error_level: error
-          description: MSI scan pattern (IMS:1000041 hierarchy)
 
   - name: comment[ibd binary type]
-    ontology_accession: IMS:1000003
+    ontology_accession: PRIDE:0001052
     description: >-
-      imzML binary data layout; IMS:1000003 ibd binary type, declared in the
-      imzML fileContent. 'continuous' (IMS:1000030) stores one shared m/z array
-      for all pixels; 'processed' (IMS:1000031) stores an m/z array per pixel,
-      typically after peak picking. Use 'not applicable' if the data is not in
-      imzML format.
+      imzML binary data layout; PRIDE:0001052 ibd binary type (mirrors
+      IMS:1000003), declared in the imzML fileContent. 'continuous'
+      (PRIDE:0001053) stores one shared m/z array for all pixels; 'processed'
+      (PRIDE:0001054) stores an m/z array per pixel, typically after peak
+      picking. Use 'not applicable' if the data is not in imzML format.
     requirement: required
     allow_not_applicable: true
     allow_not_available: false
     validators:
-      - validator_name: values
+      - validator_name: ontology
         params:
-          values:
+          ontologies:
+            - pride
+          parent_term: PRIDE:0001052
+          error_level: error
+          description: Must be a PRIDE ibd binary type term (PRIDE:0001053 continuous or PRIDE:0001054 processed)
+          examples:
             - continuous
             - processed
-          error_level: error
-          description: imzML ibd binary type (IMS:1000030 continuous or IMS:1000031 processed)
 
   - name: comment[spectrum representation]
     ontology_accession: MS:1000525
@@ -410,8 +420,8 @@ columns:
             - quadrupole time-of-flight
 
   - name: characteristics[condition]
-    ontology_accession: IMS:1006007
-    description: Experimental condition or treatment group (e.g. wildtype, diseased, treated); IMS:1006007 sample condition. Free text; use 'not applicable' for non-applicable contexts.
+    ontology_accession: PRIDE:0001085
+    description: Experimental condition or treatment group (e.g. wildtype, diseased, treated); PRIDE:0001085 sample condition (mirrors IMS:1006007). Free text; use 'not applicable' for non-applicable contexts.
     requirement: recommended
     allow_not_applicable: true
     allow_not_available: false
@@ -444,8 +454,8 @@ columns:
           description: Analyte class targeted by the MSI experiment (ChEBI class labels, or 'untargeted')
 
   - name: characteristics[tissue modification]
-    ontology_accession: IMS:1002500
-    description: Chemical or enzymatic modification applied to the tissue section prior to MSI acquisition (IMS:1002500 on-sample chemistry, e.g. enzymatic digestion or derivatisation). Use 'none' if no on-sample chemistry was performed (IMS:1002501). Corresponds to METASPACE Tissue_Modification field.
+    ontology_accession: PRIDE:0001078
+    description: Chemical or enzymatic modification applied to the tissue section prior to MSI acquisition (PRIDE:0001078 on-sample chemistry, mirroring IMS:1002500, e.g. enzymatic digestion or derivatisation). Use 'none' if no on-sample chemistry was performed (IMS:1002501). Corresponds to METASPACE Tissue_Modification field.
     requirement: recommended
     allow_not_applicable: true
     allow_not_available: false
@@ -457,75 +467,86 @@ columns:
             - chemical derivatization
             - none
           error_level: warning
-          description: On-sample chemistry applied prior to imaging (IMS:1002500); record washing in comment[washing method]
+          description: On-sample chemistry applied prior to imaging (PRIDE:0001078); record washing in comment[washing method]
 
   - name: comment[linescan sequence]
-    ontology_accession: IMS:1000040
+    ontology_accession: PRIDE:0001059
     description: >-
-      Direction of line scan during acquisition. IMS:1000040 (linescan sequence)
-      hierarchy: IMS:1000401 top down, IMS:1000400 bottom up, IMS:1000402 left
-      right, IMS:1000403 right left. Determines pixel ordering when reconstructing
-      the image from raw spectra. Evidenced in imzML scanSettings. Use 'not
-      applicable' for non-raster instruments (e.g. FT-ICR, Orbitrap).
+      Direction of line scan during acquisition. PRIDE:0001059 linescan sequence
+      hierarchy (mirrors IMS:1000040): PRIDE:0001060 top down, PRIDE:0001061
+      bottom up, PRIDE:0001062 left right, PRIDE:0001063 right left. Determines
+      pixel ordering when reconstructing the image from raw spectra. Evidenced in
+      imzML scanSettings. Use 'not applicable' for non-raster instruments (e.g.
+      FT-ICR, Orbitrap).
     requirement: recommended
     allow_not_applicable: true
     allow_not_available: true
     validators:
-      - validator_name: values
+      - validator_name: ontology
         params:
-          values:
+          ontologies:
+            - pride
+          parent_term: PRIDE:0001059
+          error_level: warning
+          description: >-
+            Must be a PRIDE linescan sequence term (PRIDE:0001059 hierarchy).
+            'top down' and 'bottom up' for horizontal scans; 'left right' and
+            'right left' for vertical scans.
+          examples:
             - top down
             - bottom up
             - left right
             - right left
-          error_level: warning
-          description: >-
-            Linescan sequence direction (IMS:1000040 hierarchy). 'top down'
-            (IMS:1000401) and 'bottom up' (IMS:1000400) for horizontal scans;
-            'left right' (IMS:1000402) and 'right left' (IMS:1000403) for
-            vertical scans.
 
   - name: comment[line scan orientation]
-    ontology_accession: IMS:1000048
+    ontology_accession: PRIDE:0001064
     description: >-
-      Orientation of each line scan during acquisition. IMS:1000048 hierarchy
-      (labelled 'scan type' in the IMS ontology): IMS:1000480 horizontal line
-      scan or IMS:1000481 vertical line scan. Written to imzML scanSettings.
-      Use 'not applicable' for non-raster instruments (e.g. FT-ICR, Orbitrap).
+      Orientation of each line scan during acquisition. PRIDE:0001064 hierarchy
+      (labelled 'scan type' in PRIDE and IMS, mirroring IMS:1000048):
+      PRIDE:0001065 horizontal line scan or PRIDE:0001066 vertical line scan.
+      Written to imzML scanSettings. Use 'not applicable' for non-raster
+      instruments (e.g. FT-ICR, Orbitrap).
     requirement: recommended
     allow_not_applicable: true
     allow_not_available: true
     validators:
-      - validator_name: values
+      - validator_name: ontology
         params:
-          values:
+          ontologies:
+            - pride
+          parent_term: PRIDE:0001064
+          error_level: warning
+          description: Must be a PRIDE scan type term (PRIDE:0001065 horizontal line scan or PRIDE:0001066 vertical line scan)
+          examples:
             - horizontal line scan
             - vertical line scan
-          error_level: warning
-          description: Line scan orientation (IMS:1000480 horizontal or IMS:1000481 vertical)
 
   - name: comment[line scan direction]
-    ontology_accession: IMS:1000049
+    ontology_accession: PRIDE:0001067
     description: >-
       Direction in which each line was scanned, as written to imzML
-      scanSettings. IMS:1000049 line scan direction hierarchy: IMS:1000490
-      linescan right left, IMS:1000491 linescan left right, IMS:1000492
-      linescan bottom up, IMS:1000493 linescan top down. With a meandering
-      scan pattern this is the direction of the first line. Use 'not
-      applicable' for non-raster instruments (e.g. FT-ICR, Orbitrap).
+      scanSettings. PRIDE:0001067 line scan direction hierarchy (mirrors
+      IMS:1000049): PRIDE:0001068 linescan right left, PRIDE:0001069 linescan
+      left right, PRIDE:0001070 linescan bottom up, PRIDE:0001071 linescan top
+      down. With a meandering scan pattern this is the direction of the first
+      line. Use 'not applicable' for non-raster instruments (e.g. FT-ICR,
+      Orbitrap).
     requirement: optional
     allow_not_applicable: true
     allow_not_available: true
     validators:
-      - validator_name: values
+      - validator_name: ontology
         params:
-          values:
+          ontologies:
+            - pride
+          parent_term: PRIDE:0001067
+          error_level: warning
+          description: Must be a PRIDE line scan direction term (PRIDE:0001067 hierarchy)
+          examples:
             - linescan right left
             - linescan left right
             - linescan bottom up
             - linescan top down
-          error_level: warning
-          description: Line scan direction (IMS:1000049 hierarchy)
 
   - name: comment[matrix application method]
     ontology_accession: MS:1000833
@@ -557,8 +578,8 @@ columns:
             - sublimation MALDI matrix preparation
 
   - name: comment[target material]
-    ontology_accession: IMS:1000202
-    description: Substrate on which the tissue section is mounted for MSI acquisition (IMS:1000202 target material). Use 'not available' if unrecorded.
+    ontology_accession: PRIDE:0001079
+    description: Substrate on which the tissue section is mounted for MSI acquisition (PRIDE:0001079 target material, mirroring IMS:1000202, a free-text attribute). Use 'not available' if unrecorded.
     requirement: recommended
     allow_not_applicable: false
     allow_not_available: true
@@ -573,12 +594,12 @@ columns:
             - gold-coated steel
             - conductive glass slide
           error_level: warning
-          description: Target substrate material (IMS:1000202)
+          description: Target substrate material (PRIDE:0001079)
 
   - name: comment[section thickness]
-    ontology_accession: IMS:1002107
+    ontology_accession: PRIDE:0001080
     description: >-
-      Thickness of the tissue section in micrometers (IMS:1002107). Format '{integer or decimal} µm'.
+      Thickness of the tissue section in micrometers (PRIDE:0001080 section thickness, mirroring IMS:1002107). Format '{integer or decimal} µm'.
       Use 'not applicable' for non-tissue substrates (e.g. PVDF membrane, cell culture).
       Use 'not available' if unrecorded.
     requirement: recommended
@@ -597,9 +618,10 @@ columns:
             - 5 µm
 
   - name: comment[laser shots per spectrum]
-    ontology_accession: IMS:1006001
+    ontology_accession: PRIDE:0001072
     description: >-
-      Number of laser shots accumulated per pixel spectrum. IMS:1006001. Primary
+      Number of laser shots accumulated per pixel spectrum. PRIDE:0001072
+      (mirrors IMS:1006001). Primary
       reproducibility parameter for MALDI; changing it affects ion yield and SNR.
       Use 'not applicable' for DESI or SIMS experiments. Use 'not available' if
       unrecorded.
@@ -617,8 +639,8 @@ columns:
             - 1000
 
   - name: comment[laser repetition rate]
-    ontology_accession: IMS:1006000
-    description: Laser pulse repetition rate (IMS:1006000, a laser attribute under MS:1000841). Acquisition parameter taken from the instrument method or vendor export when available. Use 'not applicable' for DESI or SIMS experiments.
+    ontology_accession: PRIDE:0001073
+    description: Laser pulse repetition rate (PRIDE:0001073 repetition rate, mirroring IMS:1006000, a laser attribute under MS:1000841). Acquisition parameter taken from the instrument method or vendor export when available. Use 'not applicable' for DESI or SIMS experiments.
     requirement: optional
     allow_not_applicable: true
     allow_not_available: true
@@ -666,8 +688,8 @@ columns:
             - HB1234_S01
 
   - name: comment[optical image file]
-    ontology_accession: IMS:1006008
-    description: File name of the optical image (e.g. H&E or brightfield scan) co-registered with the MSI acquisition (IMS:1006008 optical image location). Use 'not available' if no optical image was recorded or deposited.
+    ontology_accession: PRIDE:0001074
+    description: File name of the optical image (e.g. H&E or brightfield scan) co-registered with the MSI acquisition (PRIDE:0001074 optical image location, mirroring IMS:1006008). Use 'not available' if no optical image was recorded or deposited.
     requirement: optional
     allow_not_applicable: false
     allow_not_available: true
@@ -708,28 +730,32 @@ columns:
             - "2025-07-01T09:30:00"
 
   - name: comment[mounting method]
-    ontology_accession: IMS:1002200
-    description: Method used to mount the tissue section on the target substrate. IMS:1002200 hierarchy (thaw mounting, tape mounting). Use 'not applicable' if not relevant.
+    ontology_accession: PRIDE:0001081
+    description: Method used to mount the tissue section on the target substrate. PRIDE:0001081 mounting method hierarchy (PRIDE:0001082 thaw mounting, PRIDE:0001083 tape mounting), mirroring IMS:1002200. Use 'not applicable' if not relevant.
     requirement: optional
     allow_not_applicable: true
     allow_not_available: true
     validators:
-      - validator_name: values
+      - validator_name: ontology
         params:
-          values:
+          ontologies:
+            - pride
+          parent_term: PRIDE:0001081
+          error_level: warning
+          description: Must be a PRIDE mounting method term (PRIDE:0001081 hierarchy)
+          examples:
             - thaw mounting
             - tape mounting
-          error_level: warning
-          description: Tissue section mounting method (IMS:1002200 hierarchy)
 
   - name: comment[washing method]
-    ontology_accession: IMS:1002402
+    ontology_accession: PRIDE:0001084
     description: >-
       Wash protocol applied to the tissue section prior to MSI acquisition.
-      IMS:1002402 sample washing method (e.g. Carnoy's wash, chloroform wash,
-      ethanol wash). Affects which lipid/metabolite classes are detected. Use
-      'none' if no washing was performed (IMS:1002401); use 'not applicable'
-      for non-tissue substrates where washing is not a meaningful step.
+      PRIDE:0001084 sample washing method (mirrors IMS:1002402; e.g. Carnoy's
+      wash, chloroform wash, ethanol wash). Affects which lipid/metabolite
+      classes are detected. Use 'none' if no washing was performed
+      (IMS:1002401); use 'not applicable' for non-tissue substrates where
+      washing is not a meaningful step.
     requirement: optional
     allow_not_applicable: true
     allow_not_available: true
@@ -744,18 +770,18 @@ columns:
             - ammonium formate wash
             - none
           error_level: warning
-          description: Tissue wash protocol (IMS:1002402 sample washing method)
+          description: Tissue wash protocol (PRIDE:0001084 sample washing method)
 
   - name: comment[solvent]
-    ontology_accession: IMS:1001211
-    description: Solvent system used for DESI spray or matrix preparation. IMS:1001211. Use 'not applicable' for MALDI/SIMS experiments. Corresponds to METASPACE Solvent field.
+    ontology_accession: PRIDE:0001075
+    description: Solvent system used for DESI spray or matrix preparation. PRIDE:0001075 solvent (a DESI parameter, mirroring IMS:1001211). Use 'not applicable' for MALDI/SIMS experiments. Corresponds to METASPACE Solvent field.
     requirement: optional
     allow_not_applicable: true
     allow_not_available: true
 
   - name: comment[spray voltage]
-    ontology_accession: IMS:1001212
-    description: Voltage applied to the DESI spray emitter (IMS:1001212, a DESI parameter). Acquisition parameter taken from the instrument method when available. Use 'not applicable' for MALDI and SIMS experiments.
+    ontology_accession: PRIDE:0001087
+    description: Voltage applied to the DESI spray emitter (PRIDE:0001087 spray voltage, a DESI parameter mirroring IMS:1001212). Acquisition parameter taken from the instrument method when available. Use 'not applicable' for MALDI and SIMS experiments.
     requirement: optional
     allow_not_applicable: true
     allow_not_available: true
@@ -771,8 +797,8 @@ columns:
             - 4500 V
 
   - name: comment[solvent flow rate]
-    ontology_accession: IMS:1001213
-    description: Flow rate of the DESI spray solvent (IMS:1001213, a DESI parameter). Acquisition parameter taken from the instrument method when available. Use 'not applicable' for MALDI and SIMS experiments.
+    ontology_accession: PRIDE:0001088
+    description: Flow rate of the DESI spray solvent (PRIDE:0001088 solvent flowrate, a DESI parameter mirroring IMS:1001213). Acquisition parameter taken from the instrument method when available. Use 'not applicable' for MALDI and SIMS experiments.
     requirement: optional
     allow_not_applicable: true
     allow_not_available: true
@@ -788,8 +814,8 @@ columns:
             - 3 uL/min
 
   - name: comment[primary ion species]
-    ontology_accession: IMS:1001201
-    description: Primary ion species of the SIMS ion gun (IMS:1001201 primary ion gun species), e.g. Bi3+, C60+, Ar2500+, Ga+. Use 'not applicable' for MALDI and DESI experiments.
+    ontology_accession: PRIDE:0001090
+    description: Primary ion species of the SIMS ion gun (PRIDE:0001090 primary ion gun species, mirroring IMS:1001201), e.g. Bi3+, C60+, Ar2500+, Ga+. Use 'not applicable' for MALDI and DESI experiments.
     requirement: optional
     allow_not_applicable: true
     allow_not_available: true
@@ -805,8 +831,8 @@ columns:
             - Ga+
 
   - name: comment[beam energy]
-    ontology_accession: IMS:1001202
-    description: Kinetic energy of the SIMS primary ion beam (IMS:1001202, a SIMS parameter). Use 'not applicable' for MALDI and DESI experiments.
+    ontology_accession: PRIDE:0001091
+    description: Kinetic energy of the SIMS primary ion beam (PRIDE:0001091 beam energy, a SIMS parameter mirroring IMS:1001202). Use 'not applicable' for MALDI and DESI experiments.
     requirement: optional
     allow_not_applicable: true
     allow_not_available: true
@@ -822,8 +848,8 @@ columns:
             - 10 keV
 
   - name: comment[beam current]
-    ontology_accession: IMS:1001203
-    description: Current of the SIMS primary ion beam at the sample (IMS:1001203, a SIMS parameter). Use 'not applicable' for MALDI and DESI experiments.
+    ontology_accession: PRIDE:0001092
+    description: Current of the SIMS primary ion beam at the sample (PRIDE:0001092 beam current, a SIMS parameter mirroring IMS:1001203). Use 'not applicable' for MALDI and DESI experiments.
     requirement: optional
     allow_not_applicable: true
     allow_not_available: true
@@ -839,8 +865,8 @@ columns:
             - 1 nA
 
   - name: comment[primary ion dose density]
-    ontology_accession: IMS:1001207
-    description: Primary ion dose delivered per unit area in SIMS (IMS:1001207, a SIMS parameter), the quantity that distinguishes static from dynamic SIMS. Use 'not applicable' for MALDI and DESI experiments.
+    ontology_accession: PRIDE:0001093
+    description: Primary ion dose delivered per unit area in SIMS (PRIDE:0001093 primary ion dose density, a SIMS parameter mirroring IMS:1001207), the quantity that distinguishes static from dynamic SIMS. Use 'not applicable' for MALDI and DESI experiments.
     requirement: optional
     allow_not_applicable: true
     allow_not_available: true
