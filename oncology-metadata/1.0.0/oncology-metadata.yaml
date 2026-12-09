@@ -31,7 +31,7 @@ contributors:
   - Toan Phung (TPhung001@dundee.ac.uk) - University of Dundee
   - Timo Sachsenberg (timo.sachsenberg@uni-tuebingen.de) - University of Tübingen
 version: 1.0.0
-extends: clinical-metadata@>=1.0.0
+extends: clinical-metadata@>=1.0.0,<2.0.0
 usable_alone: false
 layer: sample
 columns:

@@ -32,15 +32,11 @@ contributors:
   - Timo Sachsenberg (timo.sachsenberg@uni-tuebingen.de) - University of Tübingen
   - Magnus Palmblad (n.m.palmblad@lumc.nl) - Leiden University Medical Center
 version: 1.0.0
-extends: sample-metadata@>=1.0.0
+extends: sample-metadata@>=2.0.0,<3.0.0
 usable_alone: true
 layer: technology
 mutually_exclusive_with:
   - ms-proteomics
-validators:
-  - validator_name: min_columns
-    params:
-      min_columns: 8
 columns:
   - name: characteristics[sample type]
     ontology_accession: PRIDE:0000895

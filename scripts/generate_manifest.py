@@ -61,8 +61,8 @@ def find_template_versions(template_dir: Path) -> list[dict]:
             "layer": data.get("layer"),
             "description": data.get("description", ""),
         }
-        if "exclusive_with" in data:
-            entry["exclusive_with"] = data["exclusive_with"]
+        if "mutually_exclusive_with" in data:
+            entry["mutually_exclusive_with"] = data["mutually_exclusive_with"]
         if "requires" in data:
             entry["requires"] = data["requires"]
         if "excludes" in data:
@@ -116,8 +116,8 @@ def generate_manifest() -> dict:
             "usable_alone": latest_data["usable_alone"],
             "layer": latest_data["layer"],
         }
-        if "exclusive_with" in latest_data:
-            entry["exclusive_with"] = latest_data["exclusive_with"]
+        if "mutually_exclusive_with" in latest_data:
+            entry["mutually_exclusive_with"] = latest_data["mutually_exclusive_with"]
         if "requires" in latest_data:
             entry["requires"] = latest_data["requires"]
         if "excludes" in latest_data:
