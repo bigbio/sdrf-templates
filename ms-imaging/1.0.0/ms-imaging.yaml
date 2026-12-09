@@ -68,8 +68,8 @@ documentation: |
     `comment[primary ion dose density]`: MALDI/DESI
 contributors:
   - Lisa Boatner (lboatner@chanzuckerberg.com) - Chan Zuckerberg Initiative
-version: 1.0.0-dev
-extends: sample-metadata@>=1.0.0
+version: 1.0.0
+extends: sample-metadata@>=2.0.0,<3.0.0
 usable_alone: true
 layer: technology
 mutually_exclusive_with:
