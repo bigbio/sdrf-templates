@@ -30,7 +30,7 @@ contributors:
   - Timo Sachsenberg (timo.sachsenberg@uni-tuebingen.de) - University of Tübingen
   - Diogo Borges Lima (diogobor@gmail.com) - Exact Sciences Corp.
 version: 1.0.0
-extends: ms-proteomics@>=1.1.0
+extends: ms-proteomics@>=2.0.0,<3.0.0
 usable_alone: false
 layer: experiment
 columns:
