@@ -17,7 +17,7 @@ documentation: |
     ms-proteomics format (e.g. '800m/z'). Use 'not available' for continuous imzML
     where the m/z axis is in the binary ibd file.
   - `comment[scan pattern]`: PRIDE:0001055 hierarchy (meandering, flyback, random
-    access). Use 'not applicable' for non-raster instruments (FT-ICR, SIMS).
+    access). Use 'not applicable' for acquisitions without a raster scan.
   - Scan geometry: `comment[scan pattern]`, `comment[linescan sequence]`,
     `comment[line scan orientation]` and `comment[line scan direction]` map one-to-one
     onto the four scanSettings terms imzML exporters write (e.g. meandering, top down,
@@ -59,7 +59,7 @@ documentation: |
   - `comment[matrix]` and `comment[matrix application method]`: DESI/SIMS
   - `comment[section thickness]`: non-tissue substrates (PVDF membrane, cell culture)
   - `comment[scan pattern]`, `comment[linescan sequence]`, `comment[line scan orientation]`,
-    `comment[line scan direction]`: non-raster instruments (FT-ICR)
+    `comment[line scan direction]`: acquisitions without a raster scan
   - `comment[ibd binary type]`: data not stored as imzML
   - `comment[laser shots per spectrum]`, `comment[laser repetition rate]`,
     `comment[laser focus diameter]`: DESI/SIMS experiments
@@ -366,8 +366,8 @@ columns:
       Spatial scan pattern used during MSI acquisition. PRIDE:0001055 scan
       pattern hierarchy (PRIDE:0001056 meandering, PRIDE:0001057 random access,
       PRIDE:0001058 flyback), mirroring IMS:1000041; 'one way' IMS:1000411 is
-      obsolete, use 'flyback'. Use 'not applicable' for instruments that do not
-      use a raster scan pattern (e.g. SIMS point acquisition).
+      obsolete, use 'flyback'. Use 'not applicable' for acquisitions without a
+      raster scan.
     requirement: required
     allow_not_applicable: true
     allow_not_available: false
@@ -507,8 +507,9 @@ columns:
       hierarchy (mirrors IMS:1000040): PRIDE:0001060 top down, PRIDE:0001061
       bottom up, PRIDE:0001062 left right, PRIDE:0001063 right left. Determines
       pixel ordering when reconstructing the image from raw spectra. Evidenced in
-      imzML scanSettings. Use 'not applicable' for non-raster instruments (e.g.
-      FT-ICR, Orbitrap).
+      imzML scanSettings. Use 'not applicable' for acquisitions without a raster
+      scan; use 'not available' if the raster setting was not recorded in the
+      export.
     requirement: recommended
     allow_not_applicable: true
     allow_not_available: true
@@ -535,8 +536,9 @@ columns:
       Orientation of each line scan during acquisition. PRIDE:0001064 hierarchy
       (labelled 'scan type' in PRIDE and IMS, mirroring IMS:1000048):
       PRIDE:0001065 horizontal line scan or PRIDE:0001066 vertical line scan.
-      Written to imzML scanSettings. Use 'not applicable' for non-raster
-      instruments (e.g. FT-ICR, Orbitrap).
+      Written to imzML scanSettings. Use 'not applicable' for acquisitions
+      without a raster scan; use 'not available' if the raster setting was not
+      recorded in the export.
     requirement: recommended
     allow_not_applicable: true
     allow_not_available: true
@@ -560,8 +562,8 @@ columns:
       IMS:1000049): PRIDE:0001068 linescan right left, PRIDE:0001069 linescan
       left right, PRIDE:0001070 linescan bottom up, PRIDE:0001071 linescan top
       down. With a meandering scan pattern this is the direction of the first
-      line. Use 'not applicable' for non-raster instruments (e.g. FT-ICR,
-      Orbitrap).
+      line. Use 'not applicable' for acquisitions without a raster scan; use
+      'not available' if the raster setting was not recorded in the export.
     requirement: optional
     allow_not_applicable: true
     allow_not_available: true
@@ -898,11 +900,10 @@ columns:
     allow_not_applicable: true
     allow_not_available: true
     validators:
-      - validator_name: number_with_unit
+      - validator_name: pattern
         params:
-          units: [ions/cm2, ions/cm^2, ions/cm²]
-          error_level: warning
-          description: Primary ion dose density with unit (ions per square centimetre)
+          pattern: ^\d+(\.\d+)?([eE][+-]?\d+)?\s*ions/cm(2|\^2|²)$
+          description: Primary ion dose density with unit (ions per square centimetre), in decimal or exponent notation
           examples:
             - 1e12 ions/cm2
             - 5e11 ions/cm2
