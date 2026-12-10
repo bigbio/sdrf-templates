@@ -3,7 +3,7 @@
 # To update: merge PR to master branch
 
 schema_version: '1.0'
-generated_at: '2026-12-09T06:52:29.672655+00:00'
+generated_at: '2026-12-10T09:42:27.879568+00:00'
 templates:
   affinity-proteomics:
     latest: 1.0.0
@@ -156,6 +156,19 @@ templates:
       - sample-metadata
     description: |
       Base SDRF template for metaproteomics experiments (microbial community proteomics). Extends base directly and defines MIxS-aligned sample metadata. When combined with ms-proteomics, sample-metadata columns (organism, disease, cell type) are excluded. Use a child template (human-gut, soil, water) for environment-specific fields.
+  ms-imaging:
+    latest: 1.0.0
+    versions:
+    - 1.0.0
+    extends: sample-metadata@>=2.0.0,<3.0.0
+    usable_alone: true
+    layer: technology
+    mutually_exclusive_with:
+    - ms-proteomics
+    - affinity-proteomics
+    description: SDRF template for mass spectrometry imaging (MSI) experiments including
+      MALDI, DESI, and SIMS imaging. Extends sample-metadata with MSI-specific spatial
+      acquisition parameters derived from the IMS ontology.
   ms-metabolomics:
     latest: 1.0.0
     versions:
