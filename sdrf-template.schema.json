@@ -143,7 +143,9 @@
             "column_order",
             "empty_cells",
             "combination_of_columns_no_duplicate_validator",
-            "min_columns"
+            "min_columns",
+            "single_cell_count",
+            "organism_identity_consistency"
           ],
           "description": "Name of the template-level validator."
         },

@@ -38,6 +38,17 @@ version: 1.0.0
 extends: ms-proteomics@>=2.0.0,<3.0.0
 usable_alone: false
 layer: experiment
+# Cross-column checks (sdrf-pipelines, bigbio/sdrf-annotated-datasets#6793). An
+# sdrf-pipelines release without these validators logs "Validator type not found" and
+# skips them.
+# - single_cell_count (error): a `single cell` row must not report more than one cell per well.
+# - organism_identity_consistency (warning): a cell type or cell line that names a taxon of
+#   the file must agree with the organism of the row.
+validators:
+  - validator_name: single_cell_count
+    params: {}
+  - validator_name: organism_identity_consistency
+    params: {}
 columns:
   # Core columns inherited from ms-proteomics/sample-metadata/base: organism, organism part, cell type, biological replicate
   # Disease and organism-specific columns come from sample templates (human, vertebrates, etc.)
