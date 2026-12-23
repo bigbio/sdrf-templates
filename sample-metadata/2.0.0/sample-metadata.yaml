@@ -8,7 +8,14 @@ documentation: |
   - `characteristics[organism]`: Use NCBI Taxonomy names in lowercase (e.g., `homo sapiens`).
   - `characteristics[organism part]`: Use UBERON or BTO terms. Supports multiple cardinality
     for mixed-tissue samples (add multiple columns with the same header). This is the main
-    normalized anatomy field used for integration across studies.
+    normalized anatomy field used for integration across studies. It is never `not available`:
+    an SDRF whose organism part cannot be found in the publication, the repository record or
+    the supplementary material is not complete and needs curation. `cell culture`, `cell`,
+    `cell line` and `primary cell` are not organism parts. For a cell line use the tissue of
+    origin given by Cellosaurus; for primary cells, the tissue they were isolated from. A
+    multicellular organism sampled whole is `multicellular organism` (UBERON:0000468). Use
+    `not applicable` only where no anatomical part exists: unicellular or microbial organisms,
+    metagenomes, and synthetic material.
   - `characteristics[tissue supergroup]`: Optional broader anatomical bucket (for example
     `heart`, `liver`, `brain`, or a higher-level system such as `gastrointestinal tract`)
     used alongside `characteristics[organism part]` when higher-level grouping is useful.
@@ -61,7 +68,7 @@ columns:
     requirement: required
     cardinality: multiple
     allow_not_applicable: true
-    allow_not_available: true
+    allow_not_available: false
     validators:
       - validator_name: ontology
         params:

@@ -14,6 +14,9 @@ documentation: |
   - `characteristics[cell line]`: Required. Use standard cell line names from CLO/BTO/EFO.
   - `characteristics[disease]`: Required. The disease of the donor tissue from which the
     cell line was originally derived. Use `normal` for non-disease-derived cell lines.
+  - `characteristics[organism part]`: The tissue of origin of the cell line as given by
+    Cellosaurus (e.g. `uterine cervix` for HeLa, `kidney` for HEK293, `breast` for MCF-7).
+    `cell culture` and `cell line` are not organism parts, and `not available` is not allowed.
   - `characteristics[tissue supergroup]`: Optional broader anatomical bucket inherited from
     `sample-metadata` for higher-level grouping of tissue of origin, for example `heart`,
     `liver`, `brain`, or `gastrointestinal tract`.

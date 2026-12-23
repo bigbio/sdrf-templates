@@ -4,6 +4,8 @@ documentation: |
   The plants template covers Arabidopsis thaliana, rice, maize, wheat, and other plant species.
 
   Key guidance:
+  - `characteristics[organism part]`: Use Plant Ontology (PO), UBERON or BTO terms (leaf,
+    root, seed). A plant sampled whole, such as a seedling, is `whole plant` (PO:0000003).
   - `characteristics[strain or breed]`: Recommended. Use cultivar/ecotype/accession names
     (Col-0, Ler-0 for Arabidopsis; Nipponbare for rice; B73 for maize).
   - `characteristics[developmental stage]`: Required. Use Plant Ontology (PO) or EFO terms
@@ -48,6 +50,7 @@ columns:
             - leaf
             - root
             - seed
+            - whole plant
 
   - name: characteristics[disease]
     ontology_accession: MONDO:0000001
